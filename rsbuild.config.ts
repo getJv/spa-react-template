@@ -3,6 +3,7 @@ import { pluginReact } from '@rsbuild/plugin-react';
 import fs from 'node:fs';
 import path from 'node:path';
 import dotenv from 'dotenv';
+import UnpluginTypia from '@ryoppippi/unplugin-typia/rspack';
 
 // Load environment variables based on NODE_ENV
 const mode = process.env.NODE_ENV === 'production' ? 'production' : 'development';
@@ -24,6 +25,11 @@ export default defineConfig({
       'import.meta.env': JSON.stringify({ VITE_API_URL, VITE_API_TIMEOUT }),
       'import.meta.env.VITE_API_URL': JSON.stringify(VITE_API_URL),
       'import.meta.env.VITE_API_TIMEOUT': JSON.stringify(VITE_API_TIMEOUT),
+    },
+  },
+  tools: {
+    rspack: {
+      plugins: [UnpluginTypia({})],
     },
   },
 });

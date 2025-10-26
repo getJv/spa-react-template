@@ -16,6 +16,7 @@ export function usePosts(options?: { auto?: boolean }) {
       setPosts(data);
     } catch (err) {
       setError(err);
+      console.error(err);
     } finally {
       setLoading(false);
     }
