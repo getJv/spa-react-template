@@ -12,14 +12,18 @@
     "format:fix": "prettier . --write",
     "format": "prettier . --check",
     "prepare": "husky",
-    "json:server": "npx json-server tests/json-server/db.json"
+    "json:server": "npx json-server --port 3100 tests/json-server/db.json",
+    "cy:open": "pnpm --filter cy-testes cy:open",
+    "cy:run": "pnpm --filter cy-testes cy:run",
+    "cy:clean": "pnpm --filter cy-testes exec cypress cache clear",
+    "cy:install": "pnpm --filter cy-testes exec cypress install"
   },
   "dependencies": {
-    "json-server": "1.0.0-beta.3",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
+    "json-server": "1.0.0-beta.3",
     "@rsbuild/core": "^1.5.14",
     "@rsbuild/plugin-react": "^1.4.1",
     "@types/react": "^19.2.2",
