@@ -1,14 +1,15 @@
 import './App.css';
+import { ListForm } from './features/posts';
 
 const App = () => {
   return (
     <div className="content">
-      <h1 className="text-2xl" cy-testid="home-title">
-        Rsbuild with React
+      <h1 cy-testid="home-title" className="text-2xl">
+        Template project
       </h1>
-      <p className="text-blue-800" cy-testid="home-description">
-        Start building amazing things with Rsbuild.
-      </p>
+      <div>
+        <ListForm />
+      </div>
     </div>
   );
 };
