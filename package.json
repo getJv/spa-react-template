@@ -18,7 +18,7 @@
     "cy:clean": "pnpm --filter cy-testes exec cypress cache clear",
     "cy:install": "pnpm --filter cy-testes exec cypress install",
     "ports-releaser": "lsof -i:3000,3100 -t | xargs kill -9 2>/dev/null || echo \"Nothing to release\"",
-    "cy:tests": "pnpm json:server & pnpm dev & pnpm cy:run && pnpm ports-releaser"
+    "cy:pipeline": "pnpm json:server & pnpm dev & pnpm cy:run"
   },
   "dependencies": {
     "axios": "^1.12.2",
